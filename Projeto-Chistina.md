@@ -37,6 +37,7 @@ Utilizei a fonte para gerar uma tenção de **12V** para poder alimentar o os mo
 
 ## **Motor Mount and Wheel Kit**
 Após já ter conseguido fazer a ligação certa com o **HB-25** é preciso entender um pouco como o motor funciona.  ESte motor irá receber o pulso e dependendo de como for este pulso, ele se conforma de maneiras distintas.  Como mencionei anteriormente,  é preciso enviar um PWM que esteja contido entre **0.8 a 2.2 ms** que irá interferir diretamente na velocidade e direção do motor. Fazendo uns testes rápidos, encontramos um esboço aproximado de gráfico de **Velocidade**  por **PWM**.
+
 <a href="https://ibb.co/X4bk6qh"><img src="https://i.ibb.co/dcrJXRd/Whats-App-Image-2019-02-06-at-13-58-53.jpg" alt="Whats-App-Image-2019-02-06-at-13-58-53" border="0"></a>
 
 Onde os picos do gráfico representa que,  naquele valor de **PWM**(em milisegundos)  a velocidade do motor será aproximadamente a máxima, em determinado sentido(horário ou anti-horário), que irá depender da posição em que você realizar a ligação dos motores. Ainda não foi feitos demais testes para que se possa concluir com exatidão estes valores,  por esse motivo consideramos que são apenas valores aproximados. 

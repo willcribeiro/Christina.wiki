@@ -42,6 +42,22 @@ Após já ter conseguido fazer a ligação certa com o **HB-25** é preciso ente
 
 Onde os picos do gráfico representa que,  naquele valor de **PWM**(em milisegundos)  a velocidade do motor será aproximadamente a máxima, em determinado sentido(horário ou anti-horário), que irá depender da posição em que você realizar a ligação dos motores. Ainda não foi feitos demais testes para que se possa concluir com exatidão estes valores,  por esse motivo consideramos que são apenas valores aproximados. 
 
+Caso você queria apenas fazer o controle dos motores com os componentes apresentados até aqui e utilizando um sistema de encoder a parte já é possível, mas como iremos usar o sistema completo da Paralax, iremos utilizar o encoder dele para realizar a movimentação de Christina,  abaixo descreverei como é feito sua utilização e envio de protocolos :)
+
+## **Position Controller Kit**
+
+Nosso ultimo componente a ser utilizado e o Position Controller, ou simplesmente encoder. Este controlador é utilizado para realizar a medição da quantidade de passos/giros que a roda do motor irá desempenhar, com essa informação temos como estimar a velocidade do carro, a posição em que ele se encontra no mapa e algumas outras informações. 
+
+Bem, primeiramente apresentando o encoder na imagem abaixo, note que ele tem duas fileiras de pinos "To controller", que no nosso caso será um arduino, a ligação será feito nessa duas fileiras de pinos. Os pinos **DATA** serão ligados nas portas **RX** e **TX** do arduino,  para poder realizar a comunicação via serial entre eles.
+<a href="https://imgbb.com/"><img src="https://i.ibb.co/jzgM1F6/encoder.png" alt="encoder" border="0"></a>
+
+A pinagem demarcada como "To HB-25" é destinada para a ligação a ponte-H, que foi vista no inicio desse documento. Ele será responsável por enviar o sinal a ponte-H, que por sua vez irá se comunicar com os motores e aciona-los, então utilizando esse encoder, não precisamos nos preocupar em nos comunicarmos diretamente com a ponte-H, já que o encoder já realiza essa comunicação por nós.
+
+Sobre a comunicação com o encoder,temos que nos atentar a algumas configurações iniciais,  a comunicação é feita por meio do protocolo UART(Caso queira saber mais sobre isso, basta clicar [aqui](https://www.arduino.cc/reference/en/language/functions/communication/serial/)), a frequência de comunicação entre a placa(no meu caso arduino) e o encoder deverá ser de 19.2Kbits/sec, além de garantir que os bits sejam sem paridade e tenha stop byts.  Como estou utilizando o Arduino,  só precisei configurar a frequência de comunicação, já que as demais configurações já vinheram configuradas por padrão.
+**EM PROCESSO DE ESCRITA DESSA PARTE**
+
+***
 
 ## **Referencias**
 https://www.parallax.com/downloads
+***

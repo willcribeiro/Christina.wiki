@@ -54,6 +54,12 @@ Bem, primeiramente apresentando o encoder na imagem abaixo, note que ele tem dua
 A pinagem demarcada como "To HB-25" é destinada para a ligação a ponte-H, que foi vista no inicio desse documento. Ele será responsável por enviar o sinal a ponte-H, que por sua vez irá se comunicar com os motores e aciona-los, então utilizando esse encoder, não precisamos nos preocupar em nos comunicarmos diretamente com a ponte-H, já que o encoder já realiza essa comunicação por nós.
 
 Sobre a comunicação com o encoder,temos que nos atentar a algumas configurações iniciais,  a comunicação é feita por meio do protocolo UART(Caso queira saber mais sobre isso, basta clicar [aqui](https://www.arduino.cc/reference/en/language/functions/communication/serial/)), a frequência de comunicação entre a placa(no meu caso arduino) e o encoder deverá ser de 19.2Kbits/sec, além de garantir que os bits sejam sem paridade e tenha stop byts.  Como estou utilizando o Arduino,  só precisei configurar a frequência de comunicação, já que as demais configurações já vinheram configuradas por padrão.
+
+Nessa seção vou explicar sobre a comunicação entre o encoder e o arduino,  partindo primeiramente de envio de informação do arduino para o encoder. 
+
+No datasheat do encoder,  podemos observar vários protocolos, vamos utilizar o protocolo de movimentação TRVL.  Para um intendimento melhor sobre esse protocolo recomendo checar no datasheat.  Mas em resumo, será enviado um numero 16bit de posições entre -32767<N<32767.  Será enviado primeiro os 8 bits mais significativos e após isso, os 8 menos significativos. 
+
+Para evitar repetição de envio do código para o encoder,  adicionei um botão,  para que só seja enviado o código quando esse botão estiver em um,  e um led para ver quando a informação for enviada.  O código de teste se encontra [aqui](https://github.com/willcribeiro/Christina/blob/master/ControleComBotao.ino).
 **EM PROCESSO DE ESCRITA DESSA PARTE**
 
 ***

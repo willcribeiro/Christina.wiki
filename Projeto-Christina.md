@@ -60,6 +60,19 @@ Nessa seção vou explicar sobre a comunicação entre o encoder e o arduino,  p
 No datasheat do encoder,  podemos observar vários protocolos, vamos utilizar o protocolo de movimentação TRVL.  Para um intendimento melhor sobre esse protocolo recomendo checar no datasheat.  Mas em resumo, será enviado um numero 16bit de posições entre -32767<N<32767.  Será enviado primeiro os 8 bits mais significativos e após isso, os 8 menos significativos. 
 
 Para evitar repetição de envio do código para o encoder,  adicionei um botão,  para que só seja enviado o código quando esse botão estiver em um,  e um led para ver quando a informação for enviada.  O código de teste se encontra [aqui](https://github.com/willcribeiro/Christina/blob/master/ControleComBotao.ino).
+
+Com os testes com o botão funcionando,  agora chegou o momento de montarmos o nosso código de controle geral. Eu decidi nesse código trabalhar com um protocolo interno meu, em que o controlador mandará esse protocolo para o arduino,  que irá processar e passar as informações para o protocolo geral da Paralax.  Para testes estou utilizando o display serial da IDE do arduino para enviar estes protocolos e testar se os parâmetros estão sendo bem interpretados. 
+
+Meu protocolo interno foi definido da seguinte maneira: Composto por 8 byts, o meu controlador mandará de uma vez só toda a informação. O primeiro byte será para definir qual protocolo interno(Paralax)  será utilizado.  O próximo byte será para definir qual é o motor que será utilizado. (0 para todos os motores,  1 para o motor de numero 1 e 2 para o motor de numero 2).  O próximo será responsável por ditar o sinal da minha informação.  Se ela é positiva e negativa,  já que na função de travel um dos parâmetros poderá ser negativo.  E por ultimo,  os ultimos 5 byts são de informação.  Como por exemplo no Travel, será a distância percorrida.  
+
+Como por exemplo, se meu controlador enviar para o arduino o seguinte protocolo : **41032768**.
+* O **4** será referente a qual protocolo interno estou requisitândo,  que nesse caso é o quarto protocolo, o Travel.
+* O **1** se refere a qual motor estou passando a informação,  que nesse caso será o motor 1.
+* O **0** Será para definir se o próximo valor será positivo ou negativo. Se for 0 será positivo, se for 1 será negativo.
+* E por ultimo **32768** será a quantidade de giros que deverá ser dado pela roda. 
+
+O código para o controle está disponível [aqui](https://github.com/willcribeiro/Christina/blob/master/controle/controle.ino)
+
 **EM PROCESSO DE ESCRITA DESSA PARTE**
 
 ***

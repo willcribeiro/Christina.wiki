@@ -73,7 +73,13 @@ Como por exemplo, se meu controlador enviar para o arduino o seguinte protocolo 
 
 O código para o controle está disponível [aqui](https://github.com/willcribeiro/Christina/blob/master/controle/controle.ino)
 
-**EM PROCESSO DE ESCRITA DESSA PARTE**
+## **Controle usando Raspberry**
+
+Como o intúito do projeto é realizar o controle do robô utilizando um raspberry,  foi necessáriorealizar algumas mudanças no código de controle do arduino, além é claro da programção do raspberry.
+
+Foi utilizadoo sistema de comunicação I2C Mestre-escravo entre o raspberry e o arduino.
+
+EM DESENVOLVIMENTO
 
 ***
 

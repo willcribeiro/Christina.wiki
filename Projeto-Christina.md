@@ -73,13 +73,15 @@ Como por exemplo, se meu controlador enviar para o arduino o seguinte protocolo 
 
 O código para o controle está disponível [aqui](https://github.com/willcribeiro/Christina/blob/master/controle/controle.ino)
 
-## **Controle usando Raspberry**
+Após varios testes, aqui é o mais longe que irei utilizando apenas o arduino. A próxima etapa é utilizar um raspberry para a comunicação I2C entre o rasp e o arduino.  Desta forma terei alguams liberdades a mais, que não tinha antes só com o arduino (Como ter que deixar meu computador em Christina). 
 
-Como o intúito do projeto é realizar o controle do robô utilizando um raspberry,  foi necessáriorealizar algumas mudanças no código de controle do arduino, além é claro da programção do raspberry.
+Fazendo um levantamento geral dos componentes e de seus sistemas fechados, eles funcionam bem em conjunto e o sistema de protocolo é bem consistente.  Entretanto tive 2 problemas cruciais com esse kit,  onde apenas um eu consegui resolver.
 
-Foi utilizadoo sistema de comunicação I2C Mestre-escravo entre o raspberry e o arduino.
+O primeiro é que, diferente de um motor convencional, não é possível controlar de forma direta a velocidade das rodas. Aqui, eu controlo a quantidade de pulsos que cada roda vai dar. E para uma aplicação de controle de percuso por exemplo, em que eu estou a todo momento controlando a velocidade das rodas e do robô, isso se torna problemático. Tendo que controlar a velocidade de forma indireta.  Mesmo eu tendo uma função que altera a velocidade máxima de cada roda, ela não gera movimento nas rodas,  então também necessito utilizar a função de movimento (travel) e passar uma quantidade de pulsos, o que dificulta bastante, por conta da leitura dos pulsos. Esta foi a solução que encontrei, pode não ser a melhor. 
 
-EM DESENVOLVIMENTO
+O que me leva para meu segundo problema, o qual não consegui corrigir e que é bastante serio.  A função de leitura do encoder, teoricamente,  me enviar a quantidade de pulsos que foram armazenados no buffer do encoder e com isso eu posso fazer minha odometria e também saber o quanto estou andando de fato.   Mas como o barramento de leitura do encoder é o mesmo que o de escrita,  eu não consegui fazer a sincronia entre eles,  uma vez que eu tenho que enviar uma requisição de leitura e após isso, ler o retorno dela.  Por não conseguir sincronizar isto, eu não consegui realizar a leitura do encoder.  Então eu não sabia de fato quantos pulsos minha roda estava dando. Para contornar isto, tive que implementar um tipo de encoder virtual, queestá longe do ideal e faz com que meu erro suba muito mais rápido, mas foi a forma que encontrei para contornar este problema, já que não conseguia realizar de fato a leitura.
+
+Irei continuar a trabalhar com Christina, só que utilizando uma estrutura mestre-escravo com o rasp.  Então caso tenha interesse,  basta acessar a próxima [Wiki  de Christina](https://github.com/willcribeiro/Christina/wiki/Controle-usando-Raspberry)
 
 ***
 

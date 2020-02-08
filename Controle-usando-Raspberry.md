@@ -4,8 +4,9 @@ Como o intúito do projeto é realizar o controle do robô utilizando um raspber
 
 Foi utilizadoo sistema de comunicação I2C Mestre-escravo entre o raspberry e o arduino. Para isso,  foi necessário a utilização de um conversor lógico, já que o arduino trabalha com uma tensão de 5V e o raspberry com 3.3V. No meu caso foi necessário  uma vez que eu teria uma comunicação dupla,  do Rasp  para o arduino e do arduino para o rasp.  No caso de uma comunicação em um único sentido (Raspberry para arduino **obrigatoriamente**) não seria necessário a utilização do conversor. 
 
-Aaixo pode-se ver como é feita a ligação entre o Rasp-conversor-arduino.  Utilizei a ligação da pagina [Arduinoecia](https://www.arduinoecia.com.br/comunicacao-arduino-raspberry-pi-usando-i2c/) como exemplo já que a ligação que utilizei é igual a deles, com exeção do potenciometro. 
-![Ligação de exemplo usada pelo arduinoecia](https://www.arduinoecia.com.br/wp-content/uploads/2018/06/Circuito-Arduino-Raspberry-Pi-I2C-1024x603.png)
+Aaixo pode-se ver como é feita a ligação entre o Rasp-conversor-arduino.  Utilizei a ligação da pagina [DroneBot Workshop
+](https://dronebotworkshop.com/i2c-arduino-raspberry-pi/) como exemplo já que a ligação que utilizei é igual a deles.
+![Ligação de exemplo usada pelo arduinoecia](https://i0.wp.com/dronebotworkshop.com/wp-content/uploads/2019/09/pi-arduino-with-converter.jpeg?w=768&ssl=1)
 
 Com a  ligação feita entre eles,  é necessário que nas configurações do raspberry tenha sido feita a habilitação para a comunicação I2C. 
 

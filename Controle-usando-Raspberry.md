@@ -27,6 +27,10 @@ Feito isso, você estará conectado no terminal do Rasp de forma sem fio,  entã
 
 Os códigos de movimentação de Christina por meio de I2C estão disponíveis [neste repositório.](https://github.com/willcribeiro/Christina/tree/master/I2C)
 
+Para a parte do circuito, foi bolado uma placa simples para que possa ser substituido a protoboard do sistema.  O esquemático da placa pode ser visto abaixo. 
+
+<a><img src="https://i.ibb.co/vZtJHqs/Untitled-Diagram.png" alt="Untitled-Diagram" border="0"></a>
+
 EM DESENVOLVIMENTO!!! Aguarde futuras atualizações =)
 
 ***
